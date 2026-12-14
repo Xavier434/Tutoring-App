@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>{{ title }}</h1>
+
+    {% if not students %}
+        <li>No students currently</li>
+    {% endif %}
+
+    <ul>
+    {% for student in students %}
+        <li>{{ student["name"], student["year"], student["rate"] }}</li>
+    {% endfor %}
+    </ul>
+
+
+{% endblock %}
