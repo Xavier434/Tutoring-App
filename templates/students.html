@@ -3,6 +3,8 @@
 {% block content %}
     <h1>{{ title }}</h1>
 
+    <a href="{{ url_for('add_student')}}">Add Student</a>
+    
     {% if not students %}
         <p>No students currently</p>
 
@@ -13,7 +15,7 @@
         <li>{{ student["name"] }} - Year {{ student["year"] }} - ${{ student["rate"] }}/hr </li>
     {% endfor %}
     </ul>
-    
+
     {% endif %}
 
 {% endblock %}
