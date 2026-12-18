@@ -6,10 +6,10 @@ def test_students_page_lists_students():
     response = app.test_client().get("/students")
     
     assert response.status_code == 200
-    assert "Noah - Year 12 - $60/hr" in response.text
-    assert "Ava - Year 10 - $50/hr" in response.text
-    assert "Oliver - Year 9 - $45/hr" in response.text
-    assert "Mia - Year 11 - $55/hr" in response.text
+    assert "Noah - Year 12 - $60.00/hr" in response.text
+    assert "Ava - Year 10 - $50.00/hr" in response.text
+    assert "Oliver - Year 9 - $45.00/hr" in response.text
+    assert "Mia - Year 11 - $55.00/hr" in response.text
     assert "<h1>Students</h1>" in response.text
 
 def test_empty_student_list():

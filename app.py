@@ -21,9 +21,39 @@ def students():
 @app.route("/students/add", methods=["GET", "POST"])
 def add_student():
     
+    if request.method == "POST":
+        name = request.form.get("name", "").strip()
+        if not name:
+            return render_template(
+                "add_student.html", 
+                title="Add Student",
+                error="Please enter a name"
+            ), 400
+        year = request.form.get("year", type=int)
+        if year is None or not 7 <= year <= 12:
+            return render_template(
+                "add_student.html",
+                title="Add Student",
+                error="Year must be between 7 and 12"
+            ), 400
+        rate = request.form.get("rate", type=float)
+        if rate is None or not 0 <= rate < float("inf") or round (rate, 2) != rate:
+            return render_template(
+                "add_student.html",
+                title="Add Student",
+                error="Please enter a non negative rate in dollars and cents"
+            ), 400
+        student_records.append({
+            "name": name,
+            "year": year,
+            "rate": rate
+        })
+        return redirect(url_for("students"), code=303)
     
-    
-    return render_template("add_student.html", title="Add Student")
+    return render_template(
+        "add_student.html",
+        title="Add Student"
+    )
     
     
 

@@ -12,7 +12,7 @@
 
     <ul>
     {% for student in students %}
-        <li>{{ student["name"] }} - Year {{ student["year"] }} - ${{ student["rate"] }}/hr </li>
+        <li>{{ student["name"] }} - Year {{ student["year"] }} - ${{ "%.2f"|format(student["rate"]) }}/hr </li>
     {% endfor %}
     </ul>
 
